@@ -59,16 +59,14 @@ export default function UsersPage() {
   
   // Form for creating/editing users
   const userForm = useForm({
-    initialValues: {
-      email: '',
-      firstName: '',
-      lastName: '',
-      phone: '',
-      roleId: '',
-      isActive: true,
-      password: '',
-      confirmPassword: ''
-    }
+    email: '',
+    firstName: '',
+    lastName: '',
+    phone: '',
+    roleId: '',
+    isActive: true,
+    password: '',
+    confirmPassword: ''
   });
   
   // Update search term in data loader
@@ -478,7 +476,7 @@ export default function UsersPage() {
         
         {/* Modals */}
         <Modal
-          isOpen={isFormOpen}
+          open={isFormOpen}
           onClose={() => setIsFormOpen(false)}
           title={selectedUser ? "Editar Usuario" : "Crear Usuario"}
         >
@@ -490,7 +488,7 @@ export default function UsersPage() {
         </Modal>
         
         <ConfirmModal
-          isOpen={isDeleteModalOpen}
+          open={isDeleteModalOpen}
           onClose={() => setIsDeleteModalOpen(false)}
           onConfirm={confirmDeleteUser}
           title="Eliminar Usuario"
@@ -500,7 +498,7 @@ export default function UsersPage() {
         />
         
         <ConfirmModal
-          isOpen={isResetPasswordModalOpen}
+          open={isResetPasswordModalOpen}
           onClose={() => setIsResetPasswordModalOpen(false)}
           onConfirm={confirmResetPassword}
           title="Restablecer Contraseña"

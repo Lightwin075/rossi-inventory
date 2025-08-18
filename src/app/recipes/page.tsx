@@ -56,13 +56,11 @@ export default function RecipesPage() {
   
   // Form for creating/editing recipes
   const recipeForm = useForm({
-    initialValues: {
-      productId: '',
-      name: '',
-      description: '',
-      version: '1.0',
-      isActive: true
-    }
+    productId: '',
+    name: '',
+    description: '',
+    version: '1.0',
+    isActive: true
   });
   
   // Update search term in data loader

@@ -51,12 +51,12 @@ export default function WarehousesPage() {
   const fetchWarehouses = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/warehouses', {
-        params: {
-          search: searchTerm,
-          include: 'manager,_count',
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (searchTerm) params.append('search', searchTerm);
+      params.append('include', 'manager,_count');
+      
+      const response = await api.get(`/warehouses?${params.toString()}`);
       
       setWarehouses(response.data || []);
     } catch (error) {

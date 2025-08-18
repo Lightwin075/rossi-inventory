@@ -70,17 +70,17 @@ export default function InventoryPage() {
   const fetchInventoryItems = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/inventory/stock', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          search: searchTerm,
-          warehouseId: selectedWarehouse,
-          lowStock: showLowStock,
-          sortBy: sortField,
-          sortOrder: sortDirection,
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (currentPage) params.append('page', currentPage.toString());
+      if (itemsPerPage) params.append('limit', itemsPerPage.toString());
+      if (searchTerm) params.append('search', searchTerm);
+      if (selectedWarehouse) params.append('warehouseId', selectedWarehouse);
+      if (showLowStock) params.append('lowStock', showLowStock.toString());
+      if (sortField) params.append('sortBy', sortField);
+      if (sortDirection) params.append('sortOrder', sortDirection);
+      
+      const response = await api.get(`/inventory/stock?${params.toString()}`);
       
       setInventoryItems(response.data.items || []);
       setTotalPages(Math.ceil((response.data.total || 0) / itemsPerPage));

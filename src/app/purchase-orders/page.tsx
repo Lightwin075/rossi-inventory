@@ -82,16 +82,16 @@ export default function PurchaseOrdersPage() {
   const fetchPurchaseOrders = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/purchase-orders', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          search: searchTerm,
-          status: selectedStatus,
-          sortBy: sortField,
-          sortOrder: sortDirection,
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (currentPage) params.append('page', currentPage.toString());
+      if (itemsPerPage) params.append('limit', itemsPerPage.toString());
+      if (searchTerm) params.append('search', searchTerm);
+      if (selectedStatus) params.append('status', selectedStatus);
+      if (sortField) params.append('sortBy', sortField);
+      if (sortDirection) params.append('sortOrder', sortDirection);
+      
+      const response = await api.get(`/purchase-orders?${params.toString()}`);
       
       setPurchaseOrders(response.data.purchaseOrders || []);
       setTotalPages(Math.ceil((response.data.total || 0) / itemsPerPage));
@@ -152,9 +152,7 @@ export default function PurchaseOrdersPage() {
 
   const handleGeneratePDF = async (purchaseOrder: PurchaseOrder) => {
     try {
-      const response = await api.get(`/purchase-orders/${purchaseOrder.id}/pdf`, {
-        responseType: 'blob',
-      });
+      const response = await api.get(`/purchase-orders/${purchaseOrder.id}/pdf`);
       
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
@@ -173,7 +171,7 @@ export default function PurchaseOrdersPage() {
 
   const handleStatusChange = async (purchaseOrder: PurchaseOrder, newStatus: string) => {
     try {
-      await api.patch(`/purchase-orders/${purchaseOrder.id}/status`, { status: newStatus });
+      await api.put(`/purchase-orders/${purchaseOrder.id}/status`, { status: newStatus });
       toast.success('Estado actualizado exitosamente');
       fetchPurchaseOrders();
     } catch (error) {

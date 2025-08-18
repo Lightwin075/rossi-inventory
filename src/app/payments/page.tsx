@@ -63,15 +63,13 @@ export default function PaymentsPage() {
   
   // Form for creating/editing payments
   const paymentForm = useForm({
-    initialValues: {
-      purchaseOrderId: '',
-      amount: '',
-      paymentDate: '',
-      description: '',
-      reference: '',
-      paymentTypeId: '',
-      receipt: ''
-    }
+    purchaseOrderId: '',
+    amount: '',
+    paymentDate: '',
+    description: '',
+    reference: '',
+    paymentTypeId: '',
+    receipt: ''
   });
   
   // Update search term in data loader

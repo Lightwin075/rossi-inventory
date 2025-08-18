@@ -46,15 +46,15 @@ export default function SuppliersPage() {
   const fetchSuppliers = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/suppliers', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          search: searchTerm,
-          sortBy: sortField,
-          sortOrder: sortDirection,
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (currentPage) params.append('page', currentPage.toString());
+      if (itemsPerPage) params.append('limit', itemsPerPage.toString());
+      if (searchTerm) params.append('search', searchTerm);
+      if (sortField) params.append('sortBy', sortField);
+      if (sortDirection) params.append('sortOrder', sortDirection);
+      
+      const response = await api.get(`/suppliers?${params.toString()}`);
       
       setSuppliers(response.data.suppliers || []);
       setTotalPages(Math.ceil((response.data.total || 0) / itemsPerPage));

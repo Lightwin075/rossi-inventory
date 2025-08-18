@@ -37,11 +37,11 @@ export default function ProductTypesPage() {
   const fetchProductTypes = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/product-types', {
-        params: {
-          search: searchTerm,
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (searchTerm) params.append('search', searchTerm);
+      
+      const response = await api.get(`/product-types?${params.toString()}`);
       
       setProductTypes(response.data || []);
     } catch (error) {

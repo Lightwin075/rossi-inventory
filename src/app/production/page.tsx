@@ -67,13 +67,11 @@ export default function ProductionPage() {
   
   // Form for creating/editing production orders
   const orderForm = useForm({
-    initialValues: {
-      productId: '',
-      targetQuantity: '',
-      plannedFinishDate: '',
-      employeeId: '',
-      notes: ''
-    }
+    productId: '',
+    targetQuantity: '',
+    plannedFinishDate: '',
+    employeeId: '',
+    notes: ''
   });
   
   // Update search term in data loader

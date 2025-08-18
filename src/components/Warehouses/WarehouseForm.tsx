@@ -62,9 +62,11 @@ export default function WarehouseForm({ warehouse, onSubmit, onCancel }: Warehou
 
   const fetchEmployees = async () => {
     try {
-      const response = await api.get('/employees', {
-        params: { role: 'WAREHOUSE' },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      params.append('role', 'WAREHOUSE');
+      
+      const response = await api.get(`/employees?${params.toString()}`);
       setEmployees(response.data.employees || []);
     } catch (error) {
       console.error('Error fetching employees:', error);

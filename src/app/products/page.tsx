@@ -54,16 +54,16 @@ export default function ProductsPage() {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/products', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          search: searchTerm,
-          sortBy: sortField,
-          sortOrder: sortDirection,
-          type: selectedType,
-        },
-      });
+      // Construir la URL con parámetros de consulta
+      const params = new URLSearchParams();
+      if (currentPage) params.append('page', currentPage.toString());
+      if (itemsPerPage) params.append('limit', itemsPerPage.toString());
+      if (searchTerm) params.append('search', searchTerm);
+      if (sortField) params.append('sortBy', sortField);
+      if (sortDirection) params.append('sortOrder', sortDirection);
+      if (selectedType) params.append('type', selectedType);
+      
+      const response = await api.get(`/products?${params.toString()}`);
       
       setProducts(response.data.products || []);
       setTotalPages(Math.ceil((response.data.total || 0) / itemsPerPage));
