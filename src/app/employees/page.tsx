@@ -66,20 +66,25 @@ export default function EmployeesPage() {
   const fetchEmployees = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/employees', {
-        params: {
-          page: currentPage,
-          limit: itemsPerPage,
-          search: searchTerm,
-          role: selectedRole,
-          department: selectedDepartment,
-          sortBy: sortField,
-          sortOrder: sortDirection,
-        },
-      });
       
-      setEmployees(response.data.employees || []);
-      setTotalPages(Math.ceil((response.data.total || 0) / itemsPerPage));
+      // Build query string manually
+      const params = new URLSearchParams();
+      params.append('page', currentPage.toString());
+      params.append('limit', itemsPerPage.toString());
+      
+      if (searchTerm) params.append('search', searchTerm);
+      if (selectedRole) params.append('role', selectedRole);
+      if (selectedDepartment) params.append('department', selectedDepartment);
+      if (sortField) params.append('sortBy', sortField);
+      if (sortDirection) params.append('sortOrder', sortDirection);
+      
+      const queryString = params.toString();
+      const url = queryString ? `/api/employees?${queryString}` : '/api/employees';
+      
+      const response = await api.get(url);
+      
+      setEmployees(response.data?.employees || []);
+      setTotalPages(Math.ceil((response.data?.total || 0) / itemsPerPage));
     } catch (error) {
       console.error('Error fetching employees:', error);
       toast.error('Error al cargar los empleados');
