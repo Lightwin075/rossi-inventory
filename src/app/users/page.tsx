@@ -474,3 +474,41 @@ export default function UsersPage() {
           data={users}
           loading={loading}
           emptyMessage="No se encontraron usuarios"
+        />
+        
+        {/* Modals */}
+        <Modal
+          isOpen={isFormOpen}
+          onClose={() => setIsFormOpen(false)}
+          title={selectedUser ? "Editar Usuario" : "Crear Usuario"}
+        >
+          <Form
+            fields={formFields}
+            onSubmit={handleFormSubmit}
+            onCancel={() => setIsFormOpen(false)}
+          />
+        </Modal>
+        
+        <ConfirmModal
+          isOpen={isDeleteModalOpen}
+          onClose={() => setIsDeleteModalOpen(false)}
+          onConfirm={confirmDeleteUser}
+          title="Eliminar Usuario"
+          message="¿Estás seguro de que deseas eliminar este usuario? Esta acción no se puede deshacer."
+          confirmText="Eliminar"
+          cancelText="Cancelar"
+        />
+        
+        <ConfirmModal
+          isOpen={isResetPasswordModalOpen}
+          onClose={() => setIsResetPasswordModalOpen(false)}
+          onConfirm={confirmResetPassword}
+          title="Restablecer Contraseña"
+          message="¿Estás seguro de que deseas restablecer la contraseña de este usuario? Se enviará un correo con las instrucciones."
+          confirmText="Restablecer"
+          cancelText="Cancelar"
+        />
+      </div>
+    </DashboardLayout>
+  );
+}
