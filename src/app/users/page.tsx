@@ -473,4 +473,4 @@ export default function UsersPage() {
           columns={columns}
           data={users}
           loading={loading}
-          emptyMessage="No se encontraron usuarios
+          emptyMessage="No se encontraron usuarios"
