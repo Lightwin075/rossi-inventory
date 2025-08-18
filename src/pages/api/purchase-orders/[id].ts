@@ -75,7 +75,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       // Calculate totals
       let subtotal = 0
-      const validatedItems = []
+      const validatedItems: {
+        productId: string;
+        quantity: number;
+        unitCost: number;
+        subtotal: number;
+      }[] = [];
 
       for (const item of items) {
         if (!item.productId || !item.quantity || !item.unitCost) {
@@ -152,7 +157,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         tableName: 'purchase_orders',
         recordId: id,
         oldValues: oldOrder,
-        newValues: completeOrder,
+        newValues: completeOrder as any,
         ipAddress: req.socket.remoteAddress,
         userAgent: req.headers['user-agent']
       })

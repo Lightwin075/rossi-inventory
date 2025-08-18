@@ -81,7 +81,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       // For contract suppliers, generate contract number
-      let contractNumber = null
+      let contractNumber: number | null = null
       if (data.type === 'CONTRACT') {
         const lastContract = await prisma.supplier.findFirst({
           where: { type: 'CONTRACT', contractNumber: { not: null } },

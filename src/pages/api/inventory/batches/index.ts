@@ -89,7 +89,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       // Add expiry status to batches
       const batchesWithStatus = batches.map(batch => {
         let expiryStatus = 'good'
-        let daysToExpiry = null
+        let daysToExpiry: number | null = null
 
         if (batch.expiryDate) {
           const today = new Date()

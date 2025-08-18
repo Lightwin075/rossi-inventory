@@ -41,7 +41,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
       // Calculate expiry status
       let expiryStatus = 'good'
-      let daysToExpiry = null
+      let daysToExpiry: number | null = null
 
       if (batch.expiryDate) {
         const today = new Date()
