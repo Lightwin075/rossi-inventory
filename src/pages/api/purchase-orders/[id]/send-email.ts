@@ -49,7 +49,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         supplier: {
           name: order.supplier.name,
           ruc: order.supplier.ruc,
-          address: order.supplier.address,
+          address: order.supplier.address || undefined,
           email: order.supplier.email,
           phone: order.supplier.phones[0] || undefined
         },
